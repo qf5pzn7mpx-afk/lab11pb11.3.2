@@ -1,5 +1,8 @@
 package ro.ulbs.proiectaresoftware.students;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
 }
 
@@ -46,16 +49,36 @@ public class Main {
  }
 
  class Application{
-    public static void main(){
-        Student s1=new Student(112, "Ioan", "Popa", "TI21/1");
-        Student s2=new Student(112, "Maria", "Oprea", "TI21/1");
-        Student s3=new Student(120, "Alis", "Popa", "TI21/2");
-        Student s4=new Student(122, "Mihai", "Vecerdea", "TI22/1");
-        Student s5=new Student(122, "Eugen", "Uritescu", "TI22/2");
-        System.out.println(s1);
-        System.out.println(s2);
-        System.out.println(s3);
-        System.out.println(s4);
-        System.out.println(s5);
+    public static void main(String[] args){
+        List<Student> listaStudenti = new ArrayList<>();
+        listaStudenti.add(new Student(112, "Ioan", "Popa", "TI21/1"));
+        listaStudenti.add(new Student(112, "Maria", "Oprea", "TI21/1"));
+        listaStudenti.add(new Student(120, "Alis", "Popa", "TI21/2"));
+        listaStudenti.add(new Student(122, "Mihai", "Vecerdea", "TI22/1"));
+        listaStudenti.add(new Student(122, "Eugen", "Uritescu", "TI22/2"));
+
+        System.out.println("Lista de studenți:");
+        for (Student s : listaStudenti) {
+            System.out.println(s);
+        }
+
+        Student cautat1 = new Student(120, "Alis", "Popa", "TI21/2");
+        System.out.println("Studentul Alis Popa prezent? " + existaStudent(listaStudenti, cautat1));
+
+        Student cautat2 = new Student(112, "Maria", "Popa", "TI21/1");
+        System.out.println("Studentul Maria Popa prezent? " + existaStudent(listaStudenti, cautat2));
     }
+
+     public static boolean existaStudent(List<Student> lista, Student deCautat) {
+         for (Student s : lista) {
+             if (s.getPrenume().equals(deCautat.getPrenume()) &&
+                     s.getNume().equals(deCautat.getNume()) &&
+                     s.getFormatieDeStudiu().equals(deCautat.getFormatieDeStudiu())) {
+                 return true;
+             }
+         }
+         return false;
+     }
  }
+
+
