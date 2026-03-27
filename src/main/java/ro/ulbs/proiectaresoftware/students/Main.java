@@ -1,84 +1,43 @@
 package ro.ulbs.proiectaresoftware.students;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
 
 public class Main {
-}
+    public static void main(String[] args) {
+        String studentFile = "src/main/java/lab4/studenti.txt";
+        String noteFile = "src/main/java/lab4/note_anon.txt";
+        Map<Integer, Student> studentMap = new HashMap<>();
 
- class Student{
-    int numarMatricol;
-    String prenume;
-    String nume;
-    String formatieDeStudiu;
+        try {
+            List<String> studentLines = Files.readAllLines(Paths.get(studentFile));
+            for (String line : studentLines) {
+                String[] parts = line.split(",");
+                if (parts.length < 4) continue;
+                int id = Integer.parseInt(parts[0].trim());
+                Student s = new Student(id, parts[1].trim(), parts[2].trim(), parts[3].trim());
+                studentMap.put(id, s);
+            }
 
-     public Student(int numarMatricol, String prenume, String nume, String formatieDeStudiu) {
-         this.numarMatricol = numarMatricol;
-         this.prenume = prenume;
-         this.nume = nume;
-         this.formatieDeStudiu  = formatieDeStudiu;
-     }
+            List<String> noteLines = Files.readAllLines(Paths.get(noteFile));
+            for (String line : noteLines) {
+                String[] parts = line.split(",");
+                if (parts.length < 2) continue;
+                int id = Integer.parseInt(parts[0].trim());
+                float nota = Float.parseFloat(parts[1].trim());
 
-     public int getNumarMatricol() {
-         return numarMatricol;
-     }
+                if (studentMap.containsKey(id)) {
+                    studentMap.get(id).setNota(nota);
+                }
+            }
 
-     public String getPrenume() {
-         return prenume;
-     }
-
-     public String getNume() {
-         return nume;
-     }
-
-     public String getFormatieDeStudiu() {
-         return formatieDeStudiu;
-     }
-
-     @Override
-     public String toString() {
-        /* return "Student{" +
-                 "numarMatricol=" + numarMatricol +
-                 ", prenume='" + prenume + '\'' +
-                 ", nume='" + nume + '\'' +
-                 ", formatieDeStudiu='" + formatieDeStudiu + '\'' +
-                 '}';
-         */
-         return String.format("%d %10s %10s %5s", numarMatricol, prenume, nume, formatieDeStudiu);
-     }
- }
-
- class Application{
-    public static void main(String[] args){
-        List<Student> listaStudenti = new ArrayList<>();
-        listaStudenti.add(new Student(112, "Ioan", "Popa", "TI21/1"));
-        listaStudenti.add(new Student(112, "Maria", "Oprea", "TI21/1"));
-        listaStudenti.add(new Student(120, "Alis", "Popa", "TI21/2"));
-        listaStudenti.add(new Student(122, "Mihai", "Vecerdea", "TI22/1"));
-        listaStudenti.add(new Student(122, "Eugen", "Uritescu", "TI22/2"));
-
-        System.out.println("Lista de studenți:");
-        for (Student s : listaStudenti) {
-            System.out.println(s);
+            for (Student s : studentMap.values()) {
+                System.out.println(s);
+            }
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("Eroare: " + e.getMessage());
         }
-
-        Student cautat1 = new Student(120, "Alis", "Popa", "TI21/2");
-        System.out.println("Studentul Alis Popa prezent? " + existaStudent(listaStudenti, cautat1));
-
-        Student cautat2 = new Student(112, "Maria", "Popa", "TI21/1");
-        System.out.println("Studentul Maria Popa prezent? " + existaStudent(listaStudenti, cautat2));
     }
-
-     public static boolean existaStudent(List<Student> lista, Student deCautat) {
-         for (Student s : lista) {
-             if (s.getPrenume().equals(deCautat.getPrenume()) &&
-                     s.getNume().equals(deCautat.getNume()) &&
-                     s.getFormatieDeStudiu().equals(deCautat.getFormatieDeStudiu())) {
-                 return true;
-             }
-         }
-         return false;
-     }
- }
-
-
+}
