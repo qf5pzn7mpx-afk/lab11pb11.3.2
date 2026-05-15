@@ -16,14 +16,12 @@ public class Student {
         this.formatieDeStudiu = formatieDeStudiu;
     }
 
-    // Getters
     public int getNumarMatricol() { return numarMatricol; }
     public String getPrenume() { return prenume; }
     public String getNume() { return nume; }
     public String getFormatieDeStudiu() { return formatieDeStudiu; }
     public double getNota() { return nota; }
 
-    // Setters
     public void setNota(double nota) { this.nota = nota; }
 
     @Override
