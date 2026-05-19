@@ -1,0 +1,23 @@
+package lab10;
+
+public class Student {
+    private int id;
+    private String nume;
+    private String prenume;
+    private String grupa;
+    private double nota;
+
+    public Student(int id, String prenume, String nume, String grupa, double nota) {
+        this.id = id;
+        this.prenume = prenume;
+        this.nume = nume;
+        this.grupa = grupa;
+        this.nota = nota;
+    }
+
+    @Override
+    public String toString() {
+        return id + ", " + prenume + " " + nume + ", Grupa: " + grupa + ", Nota: " + nota;
+    }
+}
+
