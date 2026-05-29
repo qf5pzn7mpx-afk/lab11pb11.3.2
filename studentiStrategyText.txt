@@ -1,0 +1,9 @@
+1025, Andrei Popa, Grupa: ISM141/2, Nota: 8.7
+1024, Ioan Mihalcea, Grupa: ISM141/1, Nota: 10.0
+1026, Anamaria Prodan, Grupa: TI131/1, Nota: 8.9
+1029, Bianca Popescu, Grupa: TI131/1, Nota: 10.0
+1029, Maria Pana, Grupa: TI131/1, Nota: 4.1
+1029, Gabriela Mohanu, Grupa: TI131/2, Nota: 7.33
+1029, Marius Nasta, Grupa: TI131/2, Nota: 3.2
+1029, Marius Nasta, Grupa: TI131/1, Nota: 5.12
+1029, Andrei Dobrescu, Grupa: TI131/2, Nota: 2.22

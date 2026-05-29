@@ -1,8 +1,8 @@
 package lab10;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
+import lab11.IStudentiExport;
+import lab11.Student;
+
 import java.util.List;
 
 public class StudentiInConsola implements IStudentiExport {
